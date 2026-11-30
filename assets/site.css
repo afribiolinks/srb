@@ -1,18 +1,13 @@
 /* Afribiolink Academy site styles */
 :root{
-  --bg:#EEF1F4;--surface:#fff;--ink:#101A24;--muted:#586878;--line:#D5DCE3;
-  --accent:#022366;--accent-hover:#0B3C96;--accent-soft:#DDE7F8;--on-accent:#fff;
-  --title-a:#011A52;--title-b:#2F6FE0;
+  --bg:#fff;--surface:#fff;--ink:#0F1B2D;--muted:#566377;--line:#DCE3EA;
+  --accent:#002365;--accent-hover:#00184A;--accent-soft:#EAF6E2;--on-accent:#fff;--green:#4CBB17;--green-ink:#2F8F10;
+  --title-a:#002365;--title-b:#2F8F10;
   --dye-a:#1F9D55;--dye-c:#2563EB;--dye-g:#1B2530;--dye-t:#DC2626;
   --font-display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0E141A;--surface:#151D25;--ink:#E6ECF2;--muted:#93A3B3;--line:#27333F;
-  --accent:#7BA6FF;--accent-hover:#A3C1FF;--accent-soft:#16294F;--on-accent:#04112E;
-  --title-a:#A9C8FF;--title-b:#5E95F5;
-  --dye-a:#4ADE80;--dye-c:#60A5FA;--dye-g:#E5ECF3;--dye-t:#F87171;}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body);-webkit-text-size-adjust:100%}
@@ -125,3 +120,20 @@ footer strong{color:var(--ink)}
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-logo{order:-1;width:170px}}
 .foot-brand{display:flex;gap:14px;align-items:center}
 .foot-brand img{width:88px;height:auto;background:#fff;border-radius:8px;padding:6px;border:1px solid var(--line)}
+
+/* brand: navy #002365 and green #4CBB17 on white */
+:root{color-scheme:light}
+.feat li{border-top-color:var(--accent)!important}
+.feat li:nth-child(even){border-top-color:var(--green)!important}
+.btn.primary:hover{background:var(--green-ink);border-color:var(--green-ink)}
+.btn:hover{border-color:var(--green-ink);color:var(--green-ink)}
+nav a:hover{color:var(--accent)}
+nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--green);border-radius:6px 6px 0 0;background:transparent}
+.note{border-left-color:var(--green)}
+.steps li::before{background:var(--accent)}
+.toc a:hover{border-left-color:var(--green)}
+th{background:var(--accent-soft)}
+section.block+section.block{border-top:1px solid var(--line)}
+.hero{border-bottom:1px solid var(--line)}
+a{color:var(--accent)}
+a:hover{color:var(--green-ink)}

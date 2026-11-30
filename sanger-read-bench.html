@@ -8,35 +8,15 @@
 <style>
 :root{
   /* Layout: one working column. Intake and sample controls first, then summary, trace, sequence, ORFs and alignment as stacked panels. */
-  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#101A24; --muted:#586878; --line:#D5DCE3;
-  --accent:#022366; --accent-hover:#0B3C96; --accent-ink:#022366; --accent-soft:#DDE7F8; --on-accent:#FFFFFF;
-  --title-a:#011A52; --title-b:#2F6FE0;
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#0F1B2D; --muted:#566377; --line:#DCE3EA;
+  --accent:#002365; --accent-hover:#00184A; --accent-ink:#002365; --accent-soft:#EAF6E2; --on-accent:#FFFFFF;
+  --title-a:#002365; --title-b:#2F8F10;
   --dye-a:#1F9D55; --dye-c:#2563EB; --dye-g:#1B2530; --dye-t:#DC2626;
   --q-good:#8EA0B3; --q-mid:#D9A03A; --q-bad:#D9534F;
   --warn-bg:#FBEBC9; --bad-bg:#F8D5D3; --trim-shade:rgba(88,104,120,.17);
   --font-display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E141A; --surface:#151D25; --ink:#E6ECF2; --muted:#93A3B3; --line:#27333F;
-    --accent:#7BA6FF; --accent-hover:#A3C1FF; --accent-ink:#A9C5FF; --accent-soft:#16294F; --on-accent:#04112E;
-    --title-a:#A9C8FF; --title-b:#5E95F5;
-    --dye-a:#4ADE80; --dye-c:#60A5FA; --dye-g:#E5ECF3; --dye-t:#F87171;
-    --q-good:#5C7185; --q-mid:#D8A23C; --q-bad:#E5625E;
-    --warn-bg:#40331A; --bad-bg:#4F2624; --trim-shade:rgba(0,0,0,.38);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0E141A; --surface:#151D25; --ink:#E6ECF2; --muted:#93A3B3; --line:#27333F;
-  --accent:#7BA6FF; --accent-hover:#A3C1FF; --accent-ink:#A9C5FF; --accent-soft:#16294F; --on-accent:#04112E;
-  --title-a:#A9C8FF; --title-b:#5E95F5;
-  --dye-a:#4ADE80; --dye-c:#60A5FA; --dye-g:#E5ECF3; --dye-t:#F87171;
-  --q-good:#5C7185; --q-mid:#D8A23C; --q-bad:#E5625E;
-  --warn-bg:#40331A; --bad-bg:#4F2624; --trim-shade:rgba(0,0,0,.38);
-  color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{

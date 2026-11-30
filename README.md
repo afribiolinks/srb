@@ -7,7 +7,7 @@ By Afribiolink Scientific. Contact: contact@afribiolinks.com | https://afribioli
 - `index.html`: introduction page
 - `guide.html`: user guide
 - `sanger-read-bench.html`: the tool
-- `assets/site.css`: shared styles
+- `assets/`: shared styles and logo images
 - `LICENSE`: MIT license
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 

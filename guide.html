@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>User guide | Sanger Read Bench | Afribiolink Academy</title>
+<meta name="description" content="Step-by-step guide to Sanger Read Bench: loading reads, trimming, reading the chromatogram, finding open reading frames, aligning to a reference and building a consensus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Afribiolink Academy</a>
+  <nav aria-label="Main"><a href="index.html">Introduction</a><a href="guide.html" aria-current="page">User guide</a><a href="sanger-read-bench.html">Open the tool</a></nav>
+</div></header>
+<main class="wrap guide">
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ol>
+  <li><a href="#start">Get started</a></li>
+  <li><a href="#load">Load your reads</a></li>
+  <li><a href="#trim">Trim and summarise</a></li>
+  <li><a href="#trace">Read the chromatogram</a></li>
+  <li><a href="#orf">Find open reading frames</a></li>
+  <li><a href="#align">Align to a reference</a></li>
+  <li><a href="#consensus">Build a consensus</a></li>
+  <li><a href="#tips">Tips and limits</a></li>
+  <li><a href="#help">Get help</a></li>
+</ol></aside>
+
+<article class="doc">
+<header style="margin-bottom:32px"><h1>User guide</h1>
+<p class="lead" style="margin-top:14px">How to check a Sanger read from start to finish with Sanger Read Bench.</p></header>
+
+<section id="start"><h2>Get started</h2>
+<div class="prose"><p>Open the tool and you will see an empty page with a box for your files. Nothing is loaded until you choose something.</p>
+<ol class="steps">
+  <li><strong>Try the example.</strong> Select <em>Load example read</em>. It loads a synthetic forward and reverse read pair so you can explore every panel before using your own data.</li>
+  <li><strong>Work through the panels.</strong> They run from top to bottom: sample and trimming, read summary, chromatogram, sequence, open reading frames, alignment and consensus.</li>
+  <li><strong>Start fresh.</strong> Select <em>Clear sequences</em> to remove everything and return to the empty page.</li>
+</ol>
+<div class="note">The example data is synthetic. It is for learning the tool and does not come from a real experiment.</div></div>
+</section>
+
+<section id="load"><h2>Load your reads</h2>
+<div class="prose"><p>Use <em>Open files</em> or drag files onto the box. You can select several files at once.</p></div>
+<div class="tw"><table>
+<thead><tr><th>You have</th><th>What you get</th></tr></thead>
+<tbody>
+<tr><td>.ab1 trace file</td><td>The chromatogram, base calls and quality scores</td></tr>
+<tr><td>FASTQ file</td><td>Bases with quality scores, but no trace</td></tr>
+<tr><td>FASTA or GenBank file</td><td>Bases only</td></tr>
+<tr><td>Pasted sequence</td><td>Bases only. Open <em>Paste a sequence instead</em> to use this</td></tr>
+</tbody></table></div>
+<div class="prose"><p style="margin-top:12px">When more than one read is loaded, choose the one to work on from the <em>Sample</em> menu.</p></div>
+</section>
+<section id="trim"><h2>Trim and summarise</h2>
+<div class="prose"><p>Sequencing quality usually drops at the start and end of a read. Trimming removes those weak ends so they do not affect your analysis.</p>
+<ul>
+  <li><strong>Trim threshold.</strong> Drag the slider to set the minimum quality. Raising it trims more.</li>
+  <li><strong>Analyse trimmed region only.</strong> Tick this to run the summary, open reading frames, alignment and exported sequence on the kept region. Untick it to use the whole read.</li>
+  <li><strong>Reverse complement.</strong> Flip the read if it was sequenced from the opposite strand.</li>
+</ul>
+<p>The <em>Read summary</em> panel then shows the read length, the length kept after trimming, GC content, ambiguous bases, mean quality, the share of bases at Q20 and Q30 or better, and the longest run of Q20 bases. A graph beside it plots quality along the read, with the kept region shaded.</p>
+<div class="note">Q20 means about a 1 in 100 chance that a base call is wrong. Q30 means about 1 in 1,000.</div></div>
+</section>
+
+<section id="trace"><h2>Read the chromatogram</h2>
+<div class="prose"><p>Available for .ab1 files. Each coloured line is one nucleotide signal: green is A, blue is C, black is G and red is T. Base calls sit above the peaks, with a bar for each base's quality.</p>
+<ul>
+  <li><strong>Hover</strong> over the trace to see the base, its position and its quality.</li>
+  <li><strong>Click</strong> a peak or a base to select it. Use the left and right arrow keys to move along the read.</li>
+  <li><strong>Zoom</strong> with the slider above the trace.</li>
+  <li><strong>Grey areas</strong> were removed by trimming. Bases with low quality are marked in warm colours.</li>
+</ul>
+<p>Overlapping peaks of different colours at one position can mean a mixed signal. Check these before trusting the call.</p></div>
+</section>
+
+<section id="orf"><h2>Find open reading frames</h2>
+<div class="prose"><p>The <em>Open reading frames</em> panel lists stretches that could encode a protein. Change <em>Minimum length (aa)</em> to hide short ones. The default is 40 amino acids.</p>
+<p>Select a row to highlight that frame in the sequence and chromatogram and to see its protein. Use <em>Copy protein</em> to copy it.</p></div>
+</section>
+
+<section id="align"><h2>Align to a reference</h2>
+<div class="prose"><ol class="steps">
+  <li>Paste a reference, such as a plasmid or gene sequence, into the <em>Reference sequence</em> box. FASTA or plain bases both work.</li>
+  <li>The alignment appears below the box. Matches and differences between your read and the reference are shown so you can check for mutations or errors.</li>
+</ol>
+<p>The example read comes with a reference already filled in.</p></div>
+</section>
+
+<section id="consensus"><h2>Build a consensus</h2>
+<div class="prose"><p>A consensus combines a forward and a reverse read of the same region into one sequence. Where the two reads agree you can be more confident, and where one read is weak the other can fill in.</p>
+<ol class="steps">
+  <li>Load both reads, then pick them as <em>Forward read</em> and <em>Reverse read</em>. Use <em>Swap</em> if you chose them the wrong way round.</li>
+  <li>Leave <em>Reverse read direction</em> on <em>Detect automatically</em>, or set it yourself.</li>
+  <li>Review the result. Use <em>Use as sample</em> to treat the consensus as a read and run the other panels on it.</li>
+  <li>Select <em>BLAST at NCBI</em> to open NCBI nucleotide BLAST in a new tab with your consensus filled in. Choose Megablast for highly similar matches or blastn for more distant ones, then press BLAST on the NCBI page.</li>
+</ol>
+<div class="note">BLAST is the one step where your sequence leaves your device, because NCBI runs the search. Skip it for unpublished or confidential sequences.</div></div>
+</section>
+
+<section id="tips"><h2>Tips and limits</h2>
+<div class="prose"><ul>
+  <li>Always look at the trace, not just the text. A clean-looking sequence can hide a mixed peak.</li>
+  <li>Very short or very noisy reads may trim to almost nothing. Lower the threshold to see more of the read.</li>
+  <li>This is a checking and teaching tool. For clinical, regulatory or publication-critical results, confirm findings with your lab's validated workflow.</li>
+  <li>Nothing is saved between visits. Copy or export what you need before you close the page.</li>
+</ul></div>
+</section>
+
+<section id="help"><h2>Get help</h2>
+<div class="prose"><p>Questions, bug reports or ideas? Contact Afribiolink Scientific at <a href="mailto:contact@afribiolinks.com">contact@afribiolinks.com</a> or visit <a href="https://afribiolinks.com">afribiolinks.com</a>.</p>
+<div class="actions"><a class="btn primary" href="sanger-read-bench.html">Open the tool</a></div></div>
+</section>
+</article>
+</main>
+<footer><div class="wrap">
+  <div><strong>Afribiolink Academy</strong><br>By Afribiolink Scientific</div>
+  <div><a href="mailto:contact@afribiolinks.com">contact@afribiolinks.com</a><br><a href="https://afribiolinks.com">afribiolinks.com</a></div>
+</div></footer>
+</body></html>

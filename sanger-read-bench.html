@@ -449,7 +449,9 @@ function parseABIF(buf){
   const bases=get('PBAS2')||get('PBAS1');
   const locs=get('PLOC2')||get('PLOC1');
   if(!bases||!locs)throw new Error('This file has no base calls or peak positions.');
-  const qual0=get('PCON2')||get('PCON1');
+  // Real .ab1 files store quality scores as characters (ABIF type 2), so convert them to numbers.
+  const pcon=get('PCON2')||get('PCON1');
+  const qual0=typeof pcon==='string'?Array.from(pcon,c=>c.charCodeAt(0)):pcon;
   const n=Math.min(bases.length,locs.length);
   const length=channels.A.length;
   const trace={channels,length,locs:Array.from(locs).slice(0,n)};
